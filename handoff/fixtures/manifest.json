@@ -1,0 +1,37 @@
+{
+  "patch": "16.24",
+  "scope": "Partial extracts, not complete patch files. JSON Pointer paths refer to the original JSON.",
+  "files": [
+    {
+      "file": "elise.bin.extract.json",
+      "sourceUrl": "https://raw.communitydragon.org/16.24/game/data/characters/elise/elise.bin.json",
+      "sourceSha256": "d46da9d15cb5af24a37ab2c56a6d4f07536bc532d7b0635656574ac9f1125db7",
+      "extractSha256": "2bdaff63dde26639ee945e5a032d643bbe6d7b54517002f68c916c24b46a1c0e",
+      "pointers": [
+        "/Characters~1Elise~1Spells~1EliseSpiderQAbility~1EliseSpiderQ",
+        "/Characters~1Elise~1Spells~1EliseSpiderQAbility~1EliseSpiderQCast",
+        "/Characters~1Elise~1Spells~1EliseHumanQAbility~1EliseHumanQ"
+      ]
+    },
+    {
+      "file": "strings.extract.json",
+      "sourceUrl": "https://raw.communitydragon.org/16.24/game/en_us/data/menu/en_us/lol.stringtable.json",
+      "sourceSha256": "2ba07b3dc852427ae86357e616e90b1d744ce112a20cbcd316a601bfb7fe7378",
+      "extractSha256": "b160ec4f5b1aa6d348e21bc963b4b6720d06f26df463c5b4606fdb83225f105e",
+      "pointers": [
+        "/entries/spell_elisehumane_tooltip",
+        "/entries/spell_elisehumanq_tooltip",
+        "/entries/spell_elisespiderqcast_tooltipextendedbelowline",
+        "/entries/spell_elisehumane_name",
+        "/entries/spell_eliseq_jade_tooltip",
+        "/entries/spell_elisespiderq_name",
+        "/entries/spell_jade_elisee_tooltipextendedbelowline",
+        "/entries/spell_elisehumanq_tooltipextendedbelowline",
+        "/entries/spell_eliseq_jade_name",
+        "/entries/spell_elisespiderq_tooltip",
+        "/entries/spell_elisehumanq_name",
+        "/entries/spell_elisehumane_tooltipextendedbelowline"
+      ]
+    }
+  ]
+}

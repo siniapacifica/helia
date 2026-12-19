@@ -1,0 +1,671 @@
+{
+  "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQ": {
+    "ObjectName": "EliseSpiderQ",
+    "objectPath": "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQ",
+    "mScriptName": "EliseSpiderQ",
+    "mSpell": {
+      "mAffectsTypeFlags": 6154,
+      "mRequiredUnitTags": {
+        "mObjectTagList": [
+          "{ea595ca6}"
+        ],
+        "__type": "ObjectTags"
+      },
+      "mAlternateName": "EliseSpiderQ",
+      "mSpellTags": [
+        "PositiveEffect_MoveBlock",
+        "Trait_DamageAbility",
+        "Trait_Strike"
+      ],
+      "mAnimationName": "Spell1",
+      "mImgIconName": [
+        "ASSETS/Characters/Elise/HUD/Icons2D/EliseSpiderQ.DDS"
+      ],
+      "spellCastTime": 0.25,
+      "spellTotalTime": 1,
+      "cooldownTime": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "Cooldown": {
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "{0a3e0478}": 6,
+        "__type": "{0a0eddc9}"
+      },
+      "mCantCancelWhileWindingUp": true,
+      "cantCastWhileRooted": true,
+      "bHaveHitEffect": true,
+      "castRange": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ],
+      "castRangeValues": {
+        "values": [
+          475,
+          475,
+          475,
+          475,
+          475,
+          475,
+          475
+        ],
+        "{0a3e0478}": 475,
+        "__type": "{0a0eddc9}"
+      },
+      "castRadius": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "castConeDistance": 100,
+      "castFrame": 13.600000381469727,
+      "missileSpeed": 20,
+      "mHitEffectKey": "Elise_Spider_Q_tar",
+      "mHitBoneName": "C_Buffbone_Glb_Center_Loc",
+      "selectionPriority": 1,
+      "mCastingBreaksStealth": true,
+      "mClientData": {
+        "mUseTooltipFromAnotherSpell": "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQCast",
+        "mTargeterDefinitions": [
+          {
+            "useCasterBoundingBox": false,
+            "__type": "TargeterDefinitionRange"
+          }
+        ],
+        "__type": "SpellDataResourceClient"
+      },
+      "__type": "SpellDataResource"
+    },
+    "__type": "SpellObject"
+  },
+  "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQCast": {
+    "ObjectName": "EliseSpiderQCast",
+    "objectPath": "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQCast",
+    "mScriptName": "EliseSpiderQCast",
+    "mSpell": {
+      "mAffectsTypeFlags": 6154,
+      "mSpellTags": [
+        "PositiveEffect_MoveBlock"
+      ],
+      "DataValues": [
+        {
+          "name": "BaseDamage",
+          "values": [
+            20,
+            50,
+            80,
+            110,
+            140,
+            170,
+            200
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "MonsterCapDamage",
+          "values": [
+            45,
+            65,
+            85,
+            105,
+            125,
+            145,
+            165
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "APRatio",
+          "values": [
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "TargetMissingHPDamage",
+          "values": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "DashSpeed",
+          "values": [
+            1150,
+            1150,
+            1150,
+            1150,
+            1150,
+            1150,
+            1150
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "UnnamedEffectAmount5",
+          "__type": "SpellDataValue"
+        }
+      ],
+      "mSpellCalculations": {
+        "MissingHPDamage": {
+          "mMultiplier": {
+            "mNumber": 0.009999999776482582,
+            "__type": "NumberCalculationPart"
+          },
+          "mSimpleTooltipCalculationDisplay": 6,
+          "mFormulaParts": [
+            {
+              "mDataValue": "TargetMissingHPDamage",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            {
+              "mDataValue": "APRatio",
+              "__type": "StatByNamedDataValueCalculationPart"
+            }
+          ],
+          "mDisplayAsPercent": true,
+          "mPrecision": 1,
+          "__type": "GameCalculation"
+        },
+        "MonsterDamageCapCalc": {
+          "mFormulaParts": [
+            {
+              "mDataValue": "MonsterCapDamage",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            {
+              "mCoefficient": 0.8999999761581421,
+              "__type": "StatByCoefficientCalculationPart"
+            }
+          ],
+          "__type": "GameCalculation"
+        }
+      },
+      "mAnimationName": "Spell1",
+      "mImgIconName": [
+        "ASSETS/Characters/Elise/HUD/Icons2D/EliseSpiderQ.DDS"
+      ],
+      "spellCastTime": 0.25,
+      "spellTotalTime": 1,
+      "cooldownTime": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "Cooldown": {
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "{0a3e0478}": 6,
+        "__type": "{0a0eddc9}"
+      },
+      "mCantCancelWhileWindingUp": true,
+      "cantCastWhileRooted": true,
+      "castRange": [
+        475,
+        475,
+        475,
+        475,
+        475,
+        475,
+        475
+      ],
+      "castRangeValues": {
+        "values": [
+          475,
+          475,
+          475,
+          475,
+          475,
+          475,
+          475
+        ],
+        "{0a3e0478}": 475,
+        "__type": "{0a0eddc9}"
+      },
+      "castRadius": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "castConeDistance": 100,
+      "castFrame": 13.600000381469727,
+      "missileSpeed": 20,
+      "mHitBoneName": "C_Buffbone_Glb_Center_Loc",
+      "selectionPriority": 1,
+      "mCastingBreaksStealth": true,
+      "mClientData": {
+        "mTooltipData": {
+          "mObjectName": "EliseSpiderQCast",
+          "mFormat": "{3b504ce3}",
+          "mLocKeys": {
+            "keySummary": "Spell_EliseSpiderQ_Summary",
+            "keyTooltip": "Spell_EliseSpiderQ_Tooltip",
+            "keyCost": "Spell_Cost_NoCost",
+            "keyTooltipExtended": "Spell_EliseSpiderQCast_TooltipExtended",
+            "keyName": "Spell_EliseSpiderQ_Name",
+            "keyTooltipExtendedBelowLine": "Spell_EliseSpiderQCast_TooltipExtendedBelowLine"
+          },
+          "mLists": {
+            "LevelUp": {
+              "levelCount": 5,
+              "__type": "TooltipInstanceList"
+            }
+          },
+          "__type": "TooltipInstanceSpell"
+        },
+        "mTargeterDefinitions": [
+          {
+            "useCasterBoundingBox": false,
+            "__type": "TargeterDefinitionRange"
+          }
+        ],
+        "__type": "SpellDataResourceClient"
+      },
+      "__type": "SpellDataResource"
+    },
+    "mBuff": {
+      "mDescription": "game_buff_tooltip_EliseSpiderQCast",
+      "__type": "BuffData"
+    },
+    "BotData": {
+      "DamageTag": 1,
+      "{6d548702}": {
+        "mFormulaParts": [
+          {
+            "mSubparts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mPart1": {
+                  "mSpellCalculationKey": "MissingHPDamage",
+                  "__type": "{f3cbe7b2}"
+                },
+                "mPart2": {
+                  "{a8cb9c14}": true,
+                  "mStat": 15,
+                  "mCoefficient": 1,
+                  "__type": "StatByCoefficientCalculationPart"
+                },
+                "__type": "ProductOfSubPartsCalculationPart"
+              }
+            ],
+            "__type": "SumOfSubPartsCalculationPart"
+          }
+        ],
+        "__type": "GameCalculation"
+      },
+      "__type": "BotsSpellData"
+    },
+    "__type": "SpellObject"
+  },
+  "Characters/Elise/Spells/EliseHumanQAbility/EliseHumanQ": {
+    "ObjectName": "EliseHumanQ",
+    "objectPath": "Characters/Elise/Spells/EliseHumanQAbility/EliseHumanQ",
+    "mScriptName": "EliseHumanQ",
+    "mSpell": {
+      "mAffectsTypeFlags": 6154,
+      "mAlternateName": "EliseHumanQ",
+      "mSpellTags": [
+        "Trait_DamageAbility"
+      ],
+      "DataValues": [
+        {
+          "name": "BaseDamage",
+          "values": [
+            10,
+            40,
+            70,
+            100,
+            130,
+            160,
+            190
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "MonsterCapDamage",
+          "values": [
+            45,
+            65,
+            85,
+            105,
+            125,
+            145,
+            165
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "APRatio",
+          "values": [
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746,
+            0.029999999329447746
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "TargetHPDamage",
+          "values": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "__type": "SpellDataValue"
+        },
+        {
+          "name": "SpiderBaseDamage",
+          "values": [
+            20,
+            50,
+            80,
+            110,
+            140,
+            170,
+            200
+          ],
+          "__type": "SpellDataValue"
+        }
+      ],
+      "mSpellCalculations": {
+        "HumanPercentHealth": {
+          "mMultiplier": {
+            "mNumber": 0.009999999776482582,
+            "__type": "NumberCalculationPart"
+          },
+          "mSimpleTooltipCalculationDisplay": 6,
+          "mFormulaParts": [
+            {
+              "mDataValue": "TargetHPDamage",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            {
+              "mDataValue": "APRatio",
+              "__type": "StatByNamedDataValueCalculationPart"
+            }
+          ],
+          "mDisplayAsPercent": true,
+          "mPrecision": 1,
+          "__type": "GameCalculation"
+        },
+        "MonsterDamageCapCalc": {
+          "mFormulaParts": [
+            {
+              "mDataValue": "MonsterCapDamage",
+              "__type": "NamedDataValueCalculationPart"
+            },
+            {
+              "mCoefficient": 0.8999999761581421,
+              "__type": "StatByCoefficientCalculationPart"
+            }
+          ],
+          "__type": "GameCalculation"
+        }
+      },
+      "mAnimationName": "Spell1",
+      "mImgIconName": [
+        "ASSETS/Characters/Elise/HUD/Icons2D/EliseHumanQ.DDS"
+      ],
+      "mCastTime": 0.25,
+      "spellCastTime": 0.125,
+      "spellTotalTime": 0.5,
+      "cooldownTime": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "Cooldown": {
+        "values": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "{0a3e0478}": 6,
+        "__type": "{0a0eddc9}"
+      },
+      "mCantCancelWhileWindingUp": true,
+      "castRangeUseBoundingBoxes": true,
+      "useAnimatorFramerate": true,
+      "castRange": [
+        575,
+        575,
+        575,
+        575,
+        575,
+        575,
+        575
+      ],
+      "castRangeValues": {
+        "values": [
+          575,
+          575,
+          575,
+          575,
+          575,
+          575,
+          575
+        ],
+        "{0a3e0478}": 575,
+        "__type": "{0a0eddc9}"
+      },
+      "castRangeDisplayOverride": [
+        615,
+        615,
+        615,
+        615,
+        615,
+        615,
+        615
+      ],
+      "castRadius": [
+        710,
+        710,
+        710,
+        710,
+        710,
+        710,
+        710
+      ],
+      "castConeDistance": 100,
+      "mMissileSpec": {
+        "movementComponent": {
+          "mTargetHeightAugment": 100,
+          "mOffsetInitialTargetHeight": 100,
+          "mStartBoneName": "C_Buffbone_Glb_Head_Loc",
+          "mSpeed": 2200,
+          "__type": "FixedSpeedMovement"
+        },
+        "verticalFacing": {
+          "__type": "VeritcalFacingMatchVelocity"
+        },
+        "behaviors": [
+          {
+            "__type": "CastOnMovementComplete"
+          },
+          {
+            "__type": "DestroyOnMovementComplete"
+          }
+        ],
+        "__type": "MissileSpecification"
+      },
+      "mCastType": 1,
+      "castFrame": 7.5,
+      "missileSpeed": 2200,
+      "mMissileEffectKey": "Elise_Q_mis",
+      "mana": [
+        80,
+        85,
+        90,
+        95,
+        100,
+        105
+      ],
+      "manaValues": {
+        "values": [
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "{0a3e0478}": 80,
+        "__type": "{630af303}"
+      },
+      "selectionPriority": 1,
+      "mCastingBreaksStealth": true,
+      "mClientData": {
+        "mTooltipData": {
+          "mObjectName": "EliseHumanQ",
+          "mFormat": "{d7c27163}",
+          "mLocKeys": {
+            "keyName": "Spell_EliseHumanQ_Name",
+            "keySummary": "Spell_EliseHumanQ_Summary",
+            "keyTooltip": "Spell_EliseHumanQ_Tooltip",
+            "keyTooltipExtendedBelowLine": "Spell_EliseHumanQ_TooltipExtendedBelowLine",
+            "keyTooltipExtended": "Spell_EliseHumanQ_TooltipExtended"
+          },
+          "mLists": {
+            "LevelUp": {
+              "levelCount": 5,
+              "Elements": [
+                {
+                  "type": "BaseDamage",
+                  "typeIndex": 1,
+                  "nameOverride": "Spell_ListType_EliseQNeurotoxinDamage",
+                  "__type": "TooltipInstanceListElement"
+                },
+                {
+                  "type": "SpiderBaseDamage",
+                  "typeIndex": 5,
+                  "nameOverride": "Spell_ListType_EliseQVenemousBiteDamage",
+                  "__type": "TooltipInstanceListElement"
+                },
+                {
+                  "type": "MonsterCapDamage",
+                  "typeIndex": 2,
+                  "nameOverride": "Spell_ListType_MaxDamageToMonsters",
+                  "__type": "TooltipInstanceListElement"
+                },
+                {
+                  "type": "Cost",
+                  "nameOverride": "Spell_EliseHumanQ_",
+                  "__type": "TooltipInstanceListElement"
+                }
+              ],
+              "__type": "TooltipInstanceList"
+            }
+          },
+          "__type": "TooltipInstanceSpell"
+        },
+        "mTargeterDefinitions": [
+          {
+            "useCasterBoundingBox": false,
+            "__type": "TargeterDefinitionRange"
+          }
+        ],
+        "__type": "SpellDataResourceClient"
+      },
+      "__type": "SpellDataResource"
+    },
+    "BotData": {
+      "DamageTag": 1,
+      "{6d548702}": {
+        "mFormulaParts": [
+          {
+            "mSubparts": [
+              {
+                "mDataValue": "BaseDamage",
+                "__type": "NamedDataValueCalculationPart"
+              },
+              {
+                "mPart1": {
+                  "mSpellCalculationKey": "HumanPercentHealth",
+                  "__type": "{f3cbe7b2}"
+                },
+                "mPart2": {
+                  "{a8cb9c14}": true,
+                  "mStat": 13,
+                  "mCoefficient": 1,
+                  "__type": "StatByCoefficientCalculationPart"
+                },
+                "__type": "ProductOfSubPartsCalculationPart"
+              }
+            ],
+            "__type": "SumOfSubPartsCalculationPart"
+          }
+        ],
+        "__type": "GameCalculation"
+      },
+      "__type": "BotsSpellData"
+    },
+    "__type": "SpellObject"
+  }
+}
